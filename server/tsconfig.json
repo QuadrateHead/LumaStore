@@ -13,6 +13,16 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["app.ts", "config/**/*.ts", "prisma/**/*.ts"],
+  "include": [
+    "app.ts",
+    "config/**/*.ts",
+    "controllers/**/*.ts",
+    "lib/**/*.ts",
+    "middleware/**/*.ts",
+    "prisma/**/*.ts",
+    "routes/**/*.ts",
+    "schemas/**/*.ts",
+    "utils/**/*.ts"
+  ],
   "exclude": ["node_modules", "dist"]
 }

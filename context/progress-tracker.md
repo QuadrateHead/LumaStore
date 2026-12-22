@@ -41,6 +41,7 @@
 
 ## Completed
 
+- Upgraded Next.js from 16.4.2 to 16.5.3 and enabled `experimental.agentUpgrade: "security"` in the Next.js configuration; lint, TypeScript, and the production build pass at the target version.
 - Stabilized product pagination ordering with a unique id tie-breaker, bounded the visible page-button window while retaining previous/next navigation, and added page recovery/clamping for empty or stale results.
 - Moved product catalog query and API-to-card mapping into the products feature screen; the App Router page now only composes that screen.
 - Connected catalog page navigation to API pagination: page-specific query keys and requests, server-reported product totals/page counts, and dynamically sized pagination controls.
@@ -128,6 +129,13 @@
 ## In Progress
 
 - None.
+
+## Auth Token Implementation (Dec 20, 2026)
+
+- Implemented user token generation: `generateAccessToken` signs short-lived HS256 JWTs (`sub`, `role`, `jti`, issuer, audience) using `JWT_ACCESS_SECRET`; `generateRefreshToken` creates opaque 48-byte refresh tokens stored as SHA-256 hashes in `AuthSession` with expiry.
+- Added refresh-token cookie helpers (`setRefreshTokenCookie`, `clearRefreshTokenCookie`) with `HttpOnly`, `SameSite=Lax`, production `Secure`, and `/api/auth` path scoping.
+- Wired registration to create the user and initial `AuthSession` atomically, set the refresh cookie, return the safe user shape plus access token, and forward errors with `next(error)`.
+- Documented JWT env variables in `server/.env.example`, added local dev secrets, and expanded server TypeScript checking to include controllers, middleware, routes, schemas, lib, and utils.
 
 ## Next Up
 

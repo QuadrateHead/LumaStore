@@ -10,6 +10,7 @@ import ordersRouter from './routes/orders.routes.ts';
 import couponsRouter from './routes/coupons.routes.ts';
 import adminRouter from './routes/admin.routes.ts';
 
+import { errorHandler, notFoundHandler } from './middleware/error.middleware.ts';
 
 const app = express();
 
@@ -30,6 +31,9 @@ app.use('/api/cart/', cartRouter);
 app.use('/api/orders/', ordersRouter);
 app.use('/api/coupons/', couponsRouter);
 app.use('/api/admin/', adminRouter);
+
+app.use(notFoundHandler);
+app.use(errorHandler); 
 
 async function startServer(): Promise<void> {
    try {

@@ -4,6 +4,9 @@ const isGitHubPagesBuild = process.env.GITHUB_ACTIONS === 'true'
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  experimental: {
+    agentUpgrade: 'security',
+  },
   ...(isGitHubPagesBuild
     ? {
         output: 'export' as const,
